@@ -1,4 +1,4 @@
-import { envsSchema } from '../schemas/envs.schema.js';
+import { envsSchema } from '../schemas/index.js';
 
 const envServer = envsSchema.safeParse({
   BASE_URL: process.env.BASE_URL,
