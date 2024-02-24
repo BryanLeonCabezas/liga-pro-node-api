@@ -1,6 +1,8 @@
 import { Router } from 'express';
 
 import { PaymentController } from '../controllers/index.js';
+import { validateRequest } from '../middlewares/index.js';
+import { createPaymentSchema } from '../schemas/index.js';
 import { PaymentService } from '../services/index.js';
 
 export class PaymentRoutes {
@@ -10,7 +12,7 @@ export class PaymentRoutes {
     const paymentService = new PaymentService();
     const paymentController = new PaymentController(paymentService);
 
-    router.post('/', paymentController.createPayment);
+    router.post('/', validateRequest(createPaymentSchema), paymentController.createPayment);
 
     return router;
   }
