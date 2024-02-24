@@ -9,7 +9,7 @@ export class ClientService {
 
   async createClient(createClientDto) {
     const request = {
-      url: envs.OAUTH_ENDPOINT,
+      url: envs.CLIENT_ENDPOINT,
       method: 'PUT',
       body: createClientDto,
     };
