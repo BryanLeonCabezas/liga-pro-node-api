@@ -21,6 +21,7 @@
     "helmet": "^7.1.0",
     "morgan": "^1.10.0",
     "oauth-1.0a": "^2.2.6",
+    "winston": "^3.11.0",
     "zod": "^3.22.4"
   },
   "devDependencies": {
