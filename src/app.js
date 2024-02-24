@@ -7,6 +7,7 @@ import express from 'express';
 
 import { envs } from './config/envs.config.js';
 import { exceptionHandler } from './middlewares/index.js';
+import { AppRoutes } from './routes/app.route.js';
 
 class Server {
   constructor() {
@@ -33,7 +34,9 @@ class Server {
     this.app.use(exceptionHandler);
   }
 
-  routes() {}
+  routes() {
+    this.app.use(AppRoutes.routes);
+  }
 
   listen() {
     this.app.listen(this.port, () => {
