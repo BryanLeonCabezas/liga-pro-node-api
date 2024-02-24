@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import express from 'express';
 
 import { envs } from './config/envs.config.js';
+import { exceptionHandler } from './middlewares/index.js';
 
 class Server {
   constructor() {
@@ -28,7 +29,9 @@ class Server {
     this.app.use(express.urlencoded({ extended: true }));
   }
 
-  advancedMiddlewares() {}
+  advancedMiddlewares() {
+    this.app.use(exceptionHandler);
+  }
 
   routes() {}
 
