@@ -6,25 +6,21 @@ const detalleSchema = z.object({
       required_error: 'El campo item del detalle es obligatorio',
       invalid_type_error: 'El campo item del detalle debe ser un número',
     })
-    .min(1, { message: 'El campo item del detalle es obligatorio' }),
+    .int({ message: 'El campo item debe ser un entero' }),
   quantity: z
     .number({
       required_error: 'El campo quantity del detalle es obligatorio',
       invalid_type_error: 'El campo quantity del detalle debe ser un número',
     })
-    .min(1, { message: 'El campo quantity del detalle es obligatorio' }),
-  rate: z
-    .number({
-      required_error: 'El campo rate del detalle es obligatorio',
-      invalid_type_error: 'El campo rate del detalle debe ser un número',
-    })
-    .min(1, { message: 'El campo rate del detalle es obligatorio' }),
-  amount: z
-    .number({
-      required_error: 'El campo amount del detalle es obligatorio',
-      invalid_type_error: 'El campo amount del detalle debe ser un número',
-    })
-    .min(1, { message: 'El campo amount del detalle es obligatorio' }),
+    .int({ message: 'El campo quantity debe ser un entero' }),
+  rate: z.number({
+    required_error: 'El campo rate del detalle es obligatorio',
+    invalid_type_error: 'El campo rate del detalle debe ser un número',
+  }),
+  amount: z.number({
+    required_error: 'El campo amount del detalle es obligatorio',
+    invalid_type_error: 'El campo amount del detalle debe ser un número',
+  }),
 });
 
 export const createInvoiceSchema = z.object({
@@ -40,7 +36,7 @@ export const createInvoiceSchema = z.object({
         required_error: 'El campo numerodocumento es obligatorio',
         invalid_type_error: 'El campo numerodocumento debe ser un número',
       })
-      .min(1, { message: 'El campo numerodocumento es obligatorio' }),
+      .int({ message: 'El campo numerodocumento debe ser un entero' }),
     email: z
       .string({ required_error: 'El campo email es obligatorio' })
       .email({ message: 'El campo email debe ser un correo válido' })
@@ -53,25 +49,25 @@ export const createInvoiceSchema = z.object({
         required_error: 'El campo ubicacion es obligatorio',
         invalid_type_error: 'El campo ubicacion debe ser un número',
       })
-      .min(1, { message: 'El campo ubicacion es obligatorio' }),
+      .int({ message: 'El campo ubicacion debe ser un entero' }),
     tipofactura: z
       .number({
         required_error: 'El campo tipofactura es obligatorio',
         invalid_type_error: 'El campo tipofactura debe ser un número',
       })
-      .min(1, { message: 'El campo tipofactura es obligatorio' }),
+      .int({ message: 'El campo tipofactura debe ser un entero' }),
     mediospago: z
       .number({
         required_error: 'El campo mediospago es obligatorio',
         invalid_type_error: 'El campo mediospago debe ser un número',
       })
-      .min(1, { message: 'El campo mediospago es obligatorio' }),
+      .int({ message: 'El campo mediospago debe ser un entero' }),
     numerodelineas: z
       .number({
         required_error: 'El campo numerodelineas es obligatorio',
         invalid_type_error: 'El campo numerodelineas debe ser un número',
       })
-      .min(1, { message: 'El campo numerodelineas es obligatorio' }),
+      .int({ message: 'El campo numerodelineas debe ser un entero' }),
     detalle: z
       .array(detalleSchema, {
         required_error: 'El campo detalle es obligatorio',

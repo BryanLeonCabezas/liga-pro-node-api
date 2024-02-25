@@ -27,13 +27,11 @@ export const createPaymentSchema = z.object({
         required_error: 'El campo metodopago es obligatorio',
         invalid_type_error: 'El campo metodopago debe ser un número',
       })
-      .min(1, { message: 'El campo metodopago es obligatorio' }),
-    amount: z
-      .number({
-        required_error: 'El campo amount es obligatorio',
-        invalid_type_error: 'El campo amount debe ser un número',
-      })
-      .min(1, { message: 'El campo amount es obligatorio' }),
+      .int({ message: 'El campo metodopago debe ser un entero' }),
+    amount: z.number({
+      required_error: 'El campo amount es obligatorio',
+      invalid_type_error: 'El campo amount debe ser un número',
+    }),
     nota: z
       .string({
         required_error: 'El campo nota es obligatorio',

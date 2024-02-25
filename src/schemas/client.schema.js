@@ -13,19 +13,17 @@ export const createClienSchema = z.object({
         required_error: 'El campo codigodocumento es obligatorio',
         invalid_type_error: 'El campo codigodocumento debe ser un número',
       })
-      .min(1, { message: 'El campo codigodocumento es obligatorio' }),
+      .int({ message: 'El campo codigodocumento debe ser un entero' }),
     numerodocumento: z
       .string({
         required_error: 'El campo numerodocumento es obligatorio',
         invalid_type_error: 'El campo numerodocumento debe ser un cadena',
       })
       .min(1, { message: 'El campo numerodocumento es obligatorio' }),
-    subsidiary: z
-      .number({
-        required_error: 'El campo subsidiary es obligatorio',
-        invalid_type_error: 'El campo subsidiary debe ser un número',
-      })
-      .min(1, { message: 'El campo subsidiary es obligatorio' }),
+    subsidiary: z.number({
+      required_error: 'El campo subsidiary es obligatorio',
+      invalid_type_error: 'El campo subsidiary debe ser un número',
+    }),
     email: z
       .string({ required_error: 'El campo email es obligatorio' })
       .email({ message: 'El campo email debe ser un correo válido' })
@@ -41,7 +39,7 @@ export const createClienSchema = z.object({
         required_error: 'El campo terms es obligatorio',
         invalid_type_error: 'El campo terms debe ser un número',
       })
-      .min(1, { message: 'El campo terms es obligatorio' }),
+      .int({ message: 'El campo terms debe ser un entero' }),
     country: z
       .string({
         required_error: 'El campo country es obligatorio',
