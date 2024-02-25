@@ -2,13 +2,13 @@ import { ZodError } from 'zod';
 
 import { STATUS_CODES } from '../constants/errors.constant.js';
 import { CustomError } from '../errors/custom.error.js';
-import { logger } from '../helpers/index.js';
+import { WinstonHelper } from '../helpers/index.js';
 
 export const exceptionHandler = (error, req, res, next) => {
   if (error instanceof CustomError) {
     const { message, statusCode } = error;
 
-    logger.log({ level: 'error', message });
+    WinstonHelper.logger().log({ level: 'error', message });
 
     return res.status(statusCode).json({
       status: false,
@@ -19,7 +19,7 @@ export const exceptionHandler = (error, req, res, next) => {
   if (error instanceof ZodError) {
     const errors = error.issues.map((issue) => issue.message);
 
-    logger.log({ level: 'error', message: errors.join(', ') });
+    WinstonHelper.logger().log({ level: 'error', message: errors.join(', ') });
 
     return res.status(STATUS_CODES.BAD_REQUEST).json({
       status: false,
@@ -27,7 +27,7 @@ export const exceptionHandler = (error, req, res, next) => {
     });
   }
 
-  logger.log({ level: 'error', message: error.message });
+  WinstonHelper.logger().log({ level: 'error', message: error.message });
 
   return res.status(STATUS_CODES.INTERNAL_SERVER).json({
     status: false,
