@@ -1,6 +1,6 @@
 ## Description
 
-Colocar una descripción aquí.
+LigaPro Rest API utilizando Node y Express
 
 ## Setup:
 
