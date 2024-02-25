@@ -9,7 +9,7 @@ export class InvoiceService {
 
   async createInvoice(createInvoiceDto) {
     const request = {
-      url: envs.INVOICE_ENDPOINT,
+      url: `${envs.NETSUITE_BASE_URL}&script=174`,
       method: 'PUT',
       body: createInvoiceDto,
     };

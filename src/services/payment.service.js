@@ -9,7 +9,7 @@ export class PaymentService {
 
   async createPayment(createPaymentDto) {
     const request = {
-      url: envs.PAYMENT_ENDPOINT,
+      url: `${envs.NETSUITE_BASE_URL}&script=175`,
       method: 'PUT',
       body: createPaymentDto,
     };

@@ -9,7 +9,7 @@ export class ClientService {
 
   async createClient(createClientDto) {
     const request = {
-      url: envs.CLIENT_ENDPOINT,
+      url: `${envs.NETSUITE_BASE_URL}&script=173`,
       method: 'PUT',
       body: createClientDto,
     };
