@@ -8,9 +8,7 @@ const envServer = envsSchema.safeParse({
   TOKEN_KEY: process.env.TOKEN_KEY,
   TOKEN_SECRET: process.env.TOKEN_SECRET,
   REALM: process.env.REALM,
-  CLIENT_ENDPOINT: process.env.CLIENT_ENDPOINT,
-  INVOICE_ENDPOINT: process.env.INVOICE_ENDPOINT,
-  PAYMENT_ENDPOINT: process.env.PAYMENT_ENDPOINT,
+  NETSUITE_BASE_URL: process.env.NETSUITE_BASE_URL,
 });
 
 if (!envServer.success) {

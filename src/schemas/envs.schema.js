@@ -23,16 +23,8 @@ export const envsSchema = z.object({
   REALM: z
     .string({ required_error: 'La variable de entorno REALM es obligatoria' })
     .min(1, { message: 'La variable de entorno REALM es obligatoria' }),
-  CLIENT_ENDPOINT: z
-    .string({ required_error: 'La variable de entorno CLIENT_ENDPOINT es obligatoria' })
-    .url({ message: 'La variable de entorno CLIENT_ENDPOINT debe ser una url válida' })
-    .min(1, { message: 'La variable de entorno CLIENT_ENDPOINT es obligatoria' }),
-  INVOICE_ENDPOINT: z
-    .string({ required_error: 'La variable de entorno INVOICE_ENDPOINT es obligatoria' })
-    .url({ message: 'La variable de entorno INVOICE_ENDPOINT debe ser una url válida' })
-    .min(1, { message: 'La variable de entorno INVOICE_ENDPOINT es obligatoria' }),
-  PAYMENT_ENDPOINT: z
-    .string({ required_error: 'La variable de entorno PAYMENT_ENDPOINT es obligatoria' })
-    .url({ message: 'La variable de entorno PAYMENT_ENDPOINT debe ser una url válida' })
-    .min(1, { message: 'La variable de entorno PAYMENT_ENDPOINT es obligatoria' }),
+  NETSUITE_BASE_URL: z
+    .string({ required_error: 'La variable de entorno NETSUITE_BASE_URL es obligatoria' })
+    .url({ message: 'La variable de entorno NETSUITE_BASE_URL debe ser una url válida' })
+    .min(1, { message: 'La variable de entorno NETSUITE_BASE_URL es obligatoria' }),
 });
