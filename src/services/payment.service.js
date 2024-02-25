@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-import { envs } from '../config/envs.config.js';
-import { CustomError } from '../errors/custom.error.js';
-import { OAuthHelper } from '../helpers/index.js';
+import { envs } from '../config/envs.config';
+import { CustomError } from '../errors/custom.error';
+import { OAuthHelper } from '../helpers';
 
 export class PaymentService {
   constructor() {}
