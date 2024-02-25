@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "LigaPro Rest API utilizando Node y Express",
   "main": "index.js",
-  "type": "module",
   "scripts": {
-    "start": "node --env-file=.env src/index.js",
-    "dev": "nodemon --env-file=.env src/index.js"
+    "build": "babel ./src --out-dir ./dist",
+    "start": "node --env-file=.env ./dist/index.js",
+    "dev": "nodemon --env-file=.env --exec babel-node ./src/index.js"
   },
   "keywords": [
     "node",
@@ -25,6 +25,12 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@babel/cli": "^7.23.9",
+    "@babel/core": "^7.23.9",
+    "@babel/node": "^7.23.9",
+    "@babel/plugin-transform-runtime": "^7.23.9",
+    "@babel/preset-env": "^7.23.9",
+    "@babel/runtime": "^7.23.9",
     "nodemon": "^3.1.0"
   }
 }
