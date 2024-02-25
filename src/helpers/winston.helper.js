@@ -1,19 +1,16 @@
+import path from 'path';
+
 import { format, createLogger, transports } from 'winston';
-
-const { combine, timestamp, label, printf } = format;
-
-const LABEL = 'LigaPro_Logger';
-
-const FORMAT = printf(({ level, message, label, timestamp }) => {
-  return `${timestamp} [${label}] ${level}: ${message}`;
-});
 
 export class WinstonHelper {
   static logger() {
     return createLogger({
-      level: 'debug',
-      format: combine(label({ label: LABEL }), timestamp(), FORMAT),
-      transports: [new transports.Console(), new transports.File({ filename: 'errors.log', level: 'error' })],
+      level: 'info',
+      format: format.combine(format.timestamp({ format: 'DD/MM/YYYY HH:mm:ss' }), format.splat(), format.json()),
+      transports: [
+        new transports.Console(),
+        new transports.File({ filename: path.join(__dirname, '../../', '/logs/errors.log'), level: 'error' }),
+      ],
     });
   }
 }
