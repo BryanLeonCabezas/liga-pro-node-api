@@ -1,5 +1,3 @@
-import path from 'path';
-
 import { format, createLogger, transports } from 'winston';
 
 const { combine, timestamp, label, printf } = format;
