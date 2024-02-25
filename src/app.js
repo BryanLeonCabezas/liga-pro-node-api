@@ -40,7 +40,7 @@ class Server {
 
   listen() {
     this.app.listen(this.port, () => {
-      console.log(`🚀 App running on ${envs.BASE_URL}:${this.port}`);
+      console.log(`🚀 App running on ${envs.BASE_URL}`);
     });
   }
 }
