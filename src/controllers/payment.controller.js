@@ -1,4 +1,4 @@
-import { STATUS_CODES } from '../constants/errors.constant.js';
+import { STATUS_CODES } from '../constants/errors.constant';
 
 export class PaymentController {
   constructor(paymentService) {

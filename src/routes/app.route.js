@@ -1,8 +1,8 @@
 import { Router } from 'express';
 
-import { ClientRoutes } from './client.route.js';
-import { InvoiceRoutes } from './invoice.route.js';
-import { PaymentRoutes } from './payment.route.js';
+import { ClientRoutes } from './client.route';
+import { InvoiceRoutes } from './invoice.route';
+import { PaymentRoutes } from './payment.route';
 
 export class AppRoutes {
   static get routes() {

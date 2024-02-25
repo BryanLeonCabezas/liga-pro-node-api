@@ -1,9 +1,9 @@
 import { Router } from 'express';
 
-import { ClientController } from '../controllers/index.js';
-import { validateRequest } from '../middlewares/index.js';
-import { createClienSchema } from '../schemas/index.js';
-import { ClientService } from '../services/index.js';
+import { ClientController } from '../controllers';
+import { validateRequest } from '../middlewares';
+import { createClienSchema } from '../schemas';
+import { ClientService } from '../services';
 
 export class ClientRoutes {
   static get routes() {

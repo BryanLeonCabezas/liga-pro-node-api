@@ -1,3 +1,3 @@
-export * from './client.controller.js';
-export * from './invoice.controller.js';
-export * from './payment.controller.js';
+export * from './client.controller';
+export * from './invoice.controller';
+export * from './payment.controller';

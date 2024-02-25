@@ -1,8 +1,11 @@
 # Dependency directory
 node_modules
 
+# Ignore built files
+dist
+
 # Environments
 .env
 
 # Logs
-*.log
+logs

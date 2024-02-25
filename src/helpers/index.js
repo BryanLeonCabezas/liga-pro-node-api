@@ -1,2 +1,2 @@
-export * from './oauth.helper.js';
-export * from './winston.helper.js';
+export * from './oauth.helper';
+export * from './winston.helper';

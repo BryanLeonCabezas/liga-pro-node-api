@@ -1,13 +1,13 @@
-import './config/envs.config.js';
+import './config/envs.config';
 
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import express from 'express';
 
-import { envs } from './config/envs.config.js';
-import { exceptionHandler } from './middlewares/index.js';
-import { AppRoutes } from './routes/app.route.js';
+import { envs } from './config/envs.config';
+import { exceptionHandler } from './middlewares';
+import { AppRoutes } from './routes/app.route';
 
 class Server {
   #app;

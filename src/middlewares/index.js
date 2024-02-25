@@ -1,2 +1,2 @@
-export * from './exception-handler.middleware.js';
-export * from './validate-request.middleware.js';
+export * from './exception-handler.middleware';
+export * from './validate-request.middleware';

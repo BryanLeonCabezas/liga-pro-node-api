@@ -1,3 +1,3 @@
-export * from './client.service.js';
-export * from './invoice.service.js';
-export * from './payment.service.js';
+export * from './client.service';
+export * from './invoice.service';
+export * from './payment.service';

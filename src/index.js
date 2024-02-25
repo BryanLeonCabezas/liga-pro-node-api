@@ -1,4 +1,4 @@
-import Server from './app.js';
+import Server from './app';
 
 const server = new Server();
 

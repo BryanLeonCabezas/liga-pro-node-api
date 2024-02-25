@@ -1,8 +1,8 @@
 import { ZodError } from 'zod';
 
-import { STATUS_CODES } from '../constants/errors.constant.js';
-import { CustomError } from '../errors/custom.error.js';
-import { WinstonHelper } from '../helpers/index.js';
+import { STATUS_CODES } from '../constants/errors.constant';
+import { CustomError } from '../errors/custom.error';
+import { WinstonHelper } from '../helpers';
 
 export const exceptionHandler = (error, req, res, next) => {
   if (error instanceof CustomError) {

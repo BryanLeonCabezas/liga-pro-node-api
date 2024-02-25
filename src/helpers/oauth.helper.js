@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import OAuth from 'oauth-1.0a';
 
-import { envs } from '../config/envs.config.js';
+import { envs } from '../config/envs.config';
 
 export class OAuthHelper {
   static getAuthHeaderForRequest(request) {

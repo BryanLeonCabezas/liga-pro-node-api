@@ -1,9 +1,9 @@
 import { Router } from 'express';
 
-import { InvoiceController } from '../controllers/index.js';
-import { validateRequest } from '../middlewares/index.js';
-import { createInvoiceSchema } from '../schemas/index.js';
-import { InvoiceService } from '../services/index.js';
+import { InvoiceController } from '../controllers';
+import { validateRequest } from '../middlewares';
+import { createInvoiceSchema } from '../schemas';
+import { InvoiceService } from '../services';
 
 export class InvoiceRoutes {
   static get routes() {

@@ -1,9 +1,9 @@
 import { Router } from 'express';
 
-import { PaymentController } from '../controllers/index.js';
-import { validateRequest } from '../middlewares/index.js';
-import { createPaymentSchema } from '../schemas/index.js';
-import { PaymentService } from '../services/index.js';
+import { PaymentController } from '../controllers';
+import { validateRequest } from '../middlewares';
+import { createPaymentSchema } from '../schemas';
+import { PaymentService } from '../services';
 
 export class PaymentRoutes {
   static get routes() {
