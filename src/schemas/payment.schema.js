@@ -2,12 +2,12 @@ import z from 'zod';
 
 export const createPaymentSchema = z.object({
   body: z.object({
-    clientid: z
+    clienteid: z
       .string({
-        required_error: 'El campo clientid es obligatorio',
-        invalid_type_error: 'El campo clientid debe ser un cadena',
+        required_error: 'El campo clienteid es obligatorio',
+        invalid_type_error: 'El campo clienteid debe ser un cadena',
       })
-      .min(1, { message: 'El campo clientid es obligatorio' }),
+      .min(1, { message: 'El campo clienteid es obligatorio' }),
     numerodocumento: z
       .string({
         required_error: 'El campo numerodocumento es obligatorio',
