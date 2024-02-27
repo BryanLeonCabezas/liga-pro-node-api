@@ -1,7 +1,6 @@
 import { envsSchema } from '../schemas';
 
 const envServer = envsSchema.safeParse({
-  BASE_URL: process.env.BASE_URL,
   PORT: process.env.PORT,
   CONSUMER_KEY: process.env.CONSUMER_KEY,
   CONSUMER_SECRET: process.env.CONSUMER_SECRET,

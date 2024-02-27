@@ -1,10 +1,6 @@
 import z from 'zod';
 
 export const envsSchema = z.object({
-  BASE_URL: z
-    .string({ required_error: 'La variable de entorno BASE_URL es obligatoria' })
-    .url({ message: 'La variable de entorno BASE_URL debe ser una url válida' })
-    .min(1, { message: 'La variable de entorno BASE_URL es obligatoria' }),
   PORT: z
     .string({ required_error: 'La variable de entorno PORT es obligatoria' })
     .min(1, { message: 'La variable de entorno PORT es obligatoria' }),
