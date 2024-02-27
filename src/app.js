@@ -41,9 +41,9 @@ class Server {
     this.#app.use(AppRoutes.routes);
   }
 
-  listen() {
+  start() {
     this.#app.listen(this.#port, () => {
-      console.log(`🚀 App running on ${envs.BASE_URL}`);
+      console.log(`🚀 App running on port ${envs.PORT}`);
     });
   }
 }
