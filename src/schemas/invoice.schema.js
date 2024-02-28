@@ -26,11 +26,11 @@ const detalleSchema = z.object({
 export const createInvoiceSchema = z.object({
   body: z.object({
     clienteid: z
-      .string({
+      .number({
         required_error: 'El campo clienteid es obligatorio',
-        invalid_type_error: 'El campo clienteid debe ser un cadena',
+        invalid_type_error: 'El campo clienteid debe ser un número',
       })
-      .min(1, { message: 'El campo clienteid es obligatorio' }),
+      .int({ message: 'El campo clienteid debe ser un entero' }),
     numerodocumento: z
       .number({
         required_error: 'El campo numerodocumento es obligatorio',
