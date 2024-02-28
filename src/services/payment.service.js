@@ -22,13 +22,13 @@ export class PaymentService {
 
     const { code, message } = data;
 
-    if (code === '003') {
+    if (code !== '002') {
       throw CustomError.badRequest(message);
     }
 
     return {
-      status: true,
-      data,
+      code: 1,
+      message: 'Transacción exitosa',
     };
   }
 }
