@@ -20,15 +20,14 @@ export class ClientService {
       headers: authHeader,
     });
 
-    const { code, message } = data;
+    const { code, message, customer_id } = data;
 
-    if (code === '003') {
+    if (code !== '002') {
       throw CustomError.badRequest(message);
     }
 
     return {
-      status: true,
-      data,
+      customer_id,
     };
   }
 }
