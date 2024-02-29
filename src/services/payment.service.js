@@ -29,6 +29,7 @@ export class PaymentService {
     return {
       code: 1,
       message: 'Transacción exitosa',
+      success: message,
     };
   }
 }

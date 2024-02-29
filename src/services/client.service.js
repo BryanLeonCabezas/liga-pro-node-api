@@ -28,6 +28,7 @@ export class ClientService {
 
     return {
       customer_id,
+      success: message,
     };
   }
 }
