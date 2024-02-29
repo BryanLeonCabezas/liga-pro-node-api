@@ -45,6 +45,12 @@ export const createClienSchema = z.object({
       })
       .min(1, { message: 'El campo terms es obligatorio' })
       .pipe(z.coerce.number({ invalid_type_error: 'El campo terms debe ser un número' })),
+    address: z
+      .string({
+        required_error: 'El campo address es obligatorio',
+        invalid_type_error: 'El campo address debe ser un cadena',
+      })
+      .min(1, { message: 'El campo address es obligatorio' }),
     country: z
       .string({
         required_error: 'El campo country es obligatorio',
