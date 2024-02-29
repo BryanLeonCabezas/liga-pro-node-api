@@ -13,7 +13,11 @@ export class PaymentController {
 
       WinstonHelper.logger().log({ level: 'error', message });
 
-      return res.status(statusCode).json({ code: -1, message: 'Transacción fallida' });
+      return res.status(statusCode).json({
+        code: -1,
+        message: 'Transacción fallida',
+        error: message,
+      });
     }
 
     WinstonHelper.logger().log({ level: 'error', message: error.message });
