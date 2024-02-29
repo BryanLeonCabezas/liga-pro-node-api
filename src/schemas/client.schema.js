@@ -9,21 +9,25 @@ export const createClienSchema = z.object({
       })
       .min(1, { message: 'El campo companyname es obligatorio' }),
     codigodocumento: z
-      .number({
+      .string({
         required_error: 'El campo codigodocumento es obligatorio',
-        invalid_type_error: 'El campo codigodocumento debe ser un número',
+        invalid_type_error: 'El campo codigodocumento debe ser un cadena numérica',
       })
-      .int({ message: 'El campo codigodocumento debe ser un entero' }),
+      .min(1, { message: 'El campo codigodocumento es obligatorio' })
+      .pipe(z.coerce.number({ invalid_type_error: 'El campo codigodocumento debe ser un número' })),
     numerodocumento: z
       .string({
         required_error: 'El campo numerodocumento es obligatorio',
         invalid_type_error: 'El campo numerodocumento debe ser un cadena',
       })
       .min(1, { message: 'El campo numerodocumento es obligatorio' }),
-    subsidiary: z.number({
-      required_error: 'El campo subsidiary es obligatorio',
-      invalid_type_error: 'El campo subsidiary debe ser un número',
-    }),
+    subsidiary: z
+      .string({
+        required_error: 'El campo subsidiary es obligatorio',
+        invalid_type_error: 'El campo subsidiary debe ser un cadena numérica',
+      })
+      .min(1, { message: 'El campo subsidiary es obligatorio' })
+      .pipe(z.coerce.number({ invalid_type_error: 'El campo subsidiary debe ser un número' })),
     email: z
       .string({ required_error: 'El campo email es obligatorio' })
       .email({ message: 'El campo email debe ser un correo válido' })
@@ -35,11 +39,12 @@ export const createClienSchema = z.object({
       })
       .min(1, { message: 'El campo phone es obligatorio' }),
     terms: z
-      .number({
+      .string({
         required_error: 'El campo terms es obligatorio',
-        invalid_type_error: 'El campo terms debe ser un número',
+        invalid_type_error: 'El campo terms debe ser un cadena numérica',
       })
-      .int({ message: 'El campo terms debe ser un entero' }),
+      .min(1, { message: 'El campo terms es obligatorio' })
+      .pipe(z.coerce.number({ invalid_type_error: 'El campo terms debe ser un número' })),
     country: z
       .string({
         required_error: 'El campo country es obligatorio',

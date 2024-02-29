@@ -23,15 +23,19 @@ export const createPaymentSchema = z.object({
       .regex(/^\d{2}\/\d{2}\/\d{4}$/, { message: 'El campo de fecha no tiene el formato correcto DD/MM/YYYY' })
       .min(1, { message: 'El campo fecha es obligatorio' }),
     metodopago: z
-      .number({
+      .string({
         required_error: 'El campo metodopago es obligatorio',
-        invalid_type_error: 'El campo metodopago debe ser un número',
+        invalid_type_error: 'El campo metodopago debe ser un cadena numérica',
       })
-      .int({ message: 'El campo metodopago debe ser un entero' }),
-    amount: z.number({
-      required_error: 'El campo amount es obligatorio',
-      invalid_type_error: 'El campo amount debe ser un número',
-    }),
+      .min(1, { message: 'El campo metodopago es obligatorio' })
+      .pipe(z.coerce.number({ invalid_type_error: 'El campo metodopago debe ser un número' })),
+    amount: z
+      .string({
+        required_error: 'El campo amount es obligatorio',
+        invalid_type_error: 'El campo amount debe ser un cadena numérica',
+      })
+      .min(1, { message: 'El campo amount es obligatorio' })
+      .pipe(z.coerce.number({ invalid_type_error: 'El campo amount debe ser un número' })),
     nota: z
       .string({
         required_error: 'El campo nota es obligatorio',
