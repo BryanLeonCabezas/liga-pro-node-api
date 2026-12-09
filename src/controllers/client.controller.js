@@ -13,7 +13,7 @@ export class ClientController {
 
       WinstonHelper.logger().log({ level: 'error', message });
 
-      return res.status(statusCode).json({ customer_id: -1, error: message });
+      return res.status(statusCode).json({ customerId: -1, error: message });
     }
 
     WinstonHelper.logger().log({ level: 'error', message: error.message });
